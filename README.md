@@ -159,12 +159,14 @@ The LSTM and Transformer analyse historical sequences to forecast future attack 
 Isolation Forest provides an additional anomaly signal and is not used as a forecasting model.
 ---
 
-## Model Accuracy
-Logistic Regression — 99.69%
-Isolation Forest — 99.27%
-LSTM — 98.33%
-Temporal Transformer — 96.14%
-Retrained XGBoost — 66.67%
+## Reported model metrics and reproducibility
+
+The existing README previously listed accuracy values for Logistic Regression, Isolation Forest, LSTM, Temporal Transformer, and XGBoost. The repository currently contains `experiments/metrics.example.json`, but not the referenced `experiments/metrics.json` results artifact. The reported percentages therefore cannot currently be independently checked from a committed experiment result and are **not presented here as verified benchmark results**.
+
+Before restoring headline metrics, commit a reproducible result file with the dataset version, target definition, prediction horizon, split strategy, class balance, per-model metrics, and evaluation timestamp. For an imbalanced intrusion-detection dataset, report precision, recall, F1, PR-AUC, and confusion matrices alongside accuracy. Use a time-aware or grouped split where appropriate to avoid leakage between related flows/windows.
+
+See [the reproducibility guide](docs/reproducibility.md) for the required reporting contract and checks.
+
 ---
 
 ## Risk Levels
